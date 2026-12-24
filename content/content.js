@@ -48,7 +48,7 @@
 
   const observer = new XOrbitPageObserver(onTweet, onUser);
   observer.start();
-  window.addEventListener("x-orbit-refresh", () => { observer.scan(); captureOwnProfileSnapshot(); });
+  window.addEventListener("x-orbit-refresh", () => { observer.scan(); panel.load(); captureOwnProfileSnapshot(); });
   captureOwnProfileSnapshot();
   setInterval(captureOwnProfileSnapshot, 7000);
 

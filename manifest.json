@@ -2,11 +2,20 @@
   "manifest_version": 3,
   "name": "X Orbit — 社交运营助手",
   "short_name": "X Orbit",
-  "version": "1.0.0",
-  "description": "本地化 X 内容筛选、粉丝关系整理、互动记录与账号状态助手。无需 AI、API Key 或服务器。",
-  "permissions": ["storage", "tabs", "notifications"],
-  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
-  "background": { "service_worker": "background/service-worker.js" },
+  "version": "1.1.0",
+  "description": "X Orbit · Codex Skill 可视化面板。筛选关键词与蓝 V 候选，在 Codex 中逐项确认点赞或关注。",
+  "permissions": [
+    "storage",
+    "tabs",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
   "action": {
     "default_title": "打开 X Orbit",
     "default_popup": "popup/popup.html"
@@ -20,13 +29,17 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
       "js": [
         "modules/db.js",
         "modules/storage.js",
         "modules/keyword-engine.js",
         "content/detectors.js",
         "content/page-observer.js",
+        "content/skill-panel.js",
         "content/floating-panel.js",
         "content/content.js"
       ],

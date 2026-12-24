@@ -9,13 +9,32 @@
 
 <p align="center"><strong>简体中文</strong> · <a href="README_EN.md">English</a>　｜　<a href="https://github.com/tance-mang/x-orbit/releases/latest/download/x-orbit.zip">下载扩展 ZIP</a>　·　<a href="PRIVACY.md">隐私说明</a>　·　<a href="https://github.com/tance-mang/x-orbit/issues">反馈问题</a></p>
 
-# X Orbit · X 社交运营助手
+# X Orbit · Codex Skill 与 X 可视化面板
 
-在 X（Twitter）时间线上找出你关心的帖子，看看哪些账号与你有过互动。X Orbit 把**中英文关键词、关注关系和手动互动记录**放在页面右侧，浏览时就能查看。
+浏览 X 时，先用关键词找出值得看的蓝 V 帖子。Codex 核对作者和原文，向你展示一条候选。**每次点赞或关注，都等你单独确认后才由 Skill 操作屏幕。**
 
-支持 Chrome 和 Edge 加载本地扩展。无需构建、API Key 或额外服务器。界面以中文为主。
+[查看 Skill](skills/x-orbit/SKILL.md) · [下载 Skill](https://github.com/tance-mang/x-orbit/releases/latest/download/x-orbit-skill.zip) · [下载面板](https://github.com/tance-mang/x-orbit/releases/latest/download/x-orbit.zip)
 
-## 第一次使用
+<img align="right" width="258" alt="模拟数据下的 AI Skill 候选面板" src="docs/panel.png">
+
+## 开始一轮
+
+1. 安装下方的 1.1 版扩展。打开 X 右侧 ✦ → **AI Skill** → 重新筛选。右图使用模拟数据。
+2. 准备 Node.js 22+ 和支持电脑操作的 Codex。解压 Skill 包，把内含的 `x-orbit` 文件夹放到 `$CODEX_HOME/skills/`（默认 `~/.codex/skills/`）。新开会话，确认能选中 `$x-orbit`。
+3. 在 Codex 输入 **`$x-orbit 开始本轮，先看点赞候选`**。也可以指定「只看关注候选」或「只展示，不点击」。
+4. 核对作者、原帖和动作，选择确认、跳过或结束。确认点赞不会授权关注。停止时说 **`$x-orbit 结束本轮`**。
+
+每次动作后至少等待 **5 分钟**，每轮最多 **10 个动作**。点赞按帖子去重，关注按作者去重。跳过不计数，结果不明立即停止。面板按钮只更新候选，进度和确认在 Codex 会话中显示。
+
+<br clear="both">
+
+> **账号风险**　[X 自动化规则](https://help.x.com/en/rules-and-policies/x-automation)禁止自动点赞和网页脚本。屏幕辅助仍有停号风险，逐项确认与冷却时间不保证平台允许。可只使用候选预览。真实账号点击未经实测。
+
+### AI 与数据流
+
+面板用本地规则匹配，Skill 使用你当前会话选择的 OpenAI Codex 模型与电脑操作工具。两者通过屏幕上可见的信息协作，扩展不持有 AI 密钥。运行 Skill 时，屏幕内容和目标信息可能交由 AI 服务处理。详见[隐私说明](PRIVACY.md)。
+
+## 安装可视化面板
 
 1. [下载最新安装包](https://github.com/tance-mang/x-orbit/releases/latest/download/x-orbit.zip)，解压到准备长期保留的目录。
 2. 在 Chrome 打开 `chrome://extensions/`，在 Edge 打开 `edge://extensions/`。开启开发者模式，点击「加载未打包的扩展程序」或「加载解压缩的扩展」。
@@ -43,7 +62,7 @@ good first issue|开源协作
 | 什么时候休息 | 设置 | 可设个人提醒间隔，另可开启本地点击拦截。间隔由你决定，无法推算平台限额 |
 | 页面出现过哪些限制 | 总览与记录 | 保存匹配到的提示及时间，恢复需自行确认。不会预测解限时间 |
 
-扩展不会自动点赞、关注、评论或翻页。未加载的用户不会出现在观察样本中，不能由此推断谁取关了你。
+扩展自身不会点赞、关注、评论或自动翻页。未加载的用户不会出现在观察样本中，不能由此推断谁取关了你。
 
 ## 技术栈与 AI 使用
 
@@ -57,7 +76,7 @@ good first issue|开源协作
 
 **开发阶段**使用 OpenAI ChatGPT 辅助需求梳理和初版代码生成，使用 OpenAI Codex 辅助 Chrome 实测、测试脚本、文档与 GitHub 发布。初版的具体模型版本没有可核实记录。
 
-**使用阶段**完全由浏览器执行本地规则。扩展没有接入 GPT、Claude、Gemini 或本地大模型，无需提供 AI 密钥，也不调用 X API。关键词匹配无法判断语气或意图。
+**扩展筛选**由浏览器执行本地规则。扩展没有接入 GPT、Claude、Gemini 或本地大模型，无需提供 AI 密钥，也不调用 X API。关键词匹配无法判断语气或意图。
 
 ## 权限与数据位置
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "X Orbit"
+  short_description: "从 X 悬浮面板核实关键词与蓝 V，逐次确认后协助点赞或关注"
+  brand_color: "#7856C7"
+  default_prompt: "用 $x-orbit 开始本轮，先展示一条符合条件的候选，等我确认具体动作。"

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="354" viewBox="0 0 1200 354" role="img" aria-labelledby="title">
-<title id="title">X Orbit · Local-first tools for X. Find posts. Map connections. Review activity.</title>
+<title id="title">X Orbit · Local-first tools for X. Review the post. Confirm each action.</title>
 <defs>
 <radialGradient id="sky" cx="76%" cy="48%" r="73%"><stop stop-color="#352965"/><stop offset=".63" stop-color="#15142d"/><stop offset="1" stop-color="#0c0d1b"/></radialGradient>
 <linearGradient id="planet" x2=".65" y2="1"><stop stop-color="#f8e7ff"/><stop offset=".34" stop-color="#b69afa"/><stop offset=".78" stop-color="#694aca"/><stop offset="1" stop-color="#332869"/></linearGradient>
 <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d3c4ff" opacity=".15"/></pattern>
 </defs>
 <rect width="1200" height="354" rx="22" fill="url(#sky)"/><rect width="1200" height="354" rx="22" fill="url(#dots)"/>
-<g font-family="Segoe UI,Arial,sans-serif"><circle cx="75" cy="65" r="5" fill="#80f7de"/><text x="94" y="71" font-weight="600" font-size="16" letter-spacing="3" fill="#9cf2e2">LOCAL-FIRST  /  BROWSER EXTENSION</text>
+<g font-family="Segoe UI,Arial,sans-serif"><circle cx="75" cy="65" r="5" fill="#80f7de"/><text x="94" y="71" font-weight="600" font-size="16" letter-spacing="3" fill="#9cf2e2">CODEX SKILL   /   VISUAL PANEL</text>
 <text x="61" y="177" font-size="102" font-weight="700" letter-spacing="-5" fill="#f9f7ff">X Orbit</text>
-<text x="69" y="232" font-size="25" fill="#d4ccee">Find posts. Map connections. Review activity.</text>
+<text x="69" y="232" font-size="25" fill="#d4ccee">Review the post. Confirm each action.</text>
 <text x="70" y="296" font-size="17" fill="#b5a3ec" letter-spacing="2">CHROME   +   EDGE    /    MANIFEST V3</text></g>
 <g transform="translate(908 177) rotate(-22)" fill="none">
 <ellipse rx="284" ry="121" stroke="#8c75da" stroke-dasharray="3 7"/><ellipse rx="224" ry="86" stroke="#ad96fe" opacity=".6"/><ellipse rx="180" ry="44" stroke="#b9a8f2" stroke-width="3"/>

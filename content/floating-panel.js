@@ -9,8 +9,8 @@
     .logo{width:34px;height:34px;border-radius:12px;background:#382b50;color:#cdb8ff;display:grid;place-items:center;font-size:19px;font-weight:800}
     .brand{font-size:15px;font-weight:750;letter-spacing:.2px}.sub{font-size:11px;color:#a9a0b7;margin-top:2px}
     .spacer{flex:1}.iconbtn{border:0;background:transparent;color:#bcb4c9;cursor:pointer;font-size:17px;padding:5px;border-radius:8px}.iconbtn:hover{background:#ffffff12}
-    .nav{display:flex;gap:4px;padding:9px 10px;border-bottom:1px solid #302b38;overflow-x:auto}
-    .nav button{white-space:nowrap;border:1px solid transparent;background:transparent;color:#aaa2b5;padding:7px 9px;border-radius:9px;font-size:12px;cursor:pointer}
+    .nav{display:flex;gap:2px;padding:9px 6px;border-bottom:1px solid #302b38;overflow-x:auto}
+    .nav button{white-space:nowrap;border:1px solid transparent;background:transparent;color:#aaa2b5;padding:7px 5px;border-radius:9px;font-size:12px;cursor:pointer}
     .nav button.active{background:#30263f;border-color:#51416d;color:#e0d3ff}
     .body{padding:13px;overflow:auto;flex:1}.view{display:none}.view.active{display:block}
     .metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:#1c1b22;border:1px solid #302d37;border-radius:12px;padding:11px}.metric small{color:#a59caf;display:block;margin-bottom:5px}.metric strong{font-size:22px;color:#d2c1ff;font-weight:700}
@@ -35,6 +35,7 @@
       this.renderShell();
       document.documentElement.appendChild(this.host);
       this.bind();
+      XOrbitSkill.mount(this.shadow);
       this.load();
     }
     renderShell() {
@@ -42,14 +43,24 @@
         <button class="launcher" title="打开 X Orbit" aria-label="打开 X Orbit">✦</button>
         <section class="panel" aria-label="X Orbit 运营助手">
           <header class="header"><div class="logo">✦</div><div><div class="brand">X Orbit</div><div class="sub">本地社交运营助手</div></div><div class="spacer"></div><button class="iconbtn minimize" title="收起">—</button><button class="iconbtn close" title="隐藏">×</button></header>
-          <nav class="nav"><button data-tab="overview" class="active">总览</button><button data-tab="posts">内容识别</button><button data-tab="users">粉丝关系</button><button data-tab="activity">记录</button><button data-tab="settings">设置</button></nav>
+          <nav class="nav"><button data-tab="overview" class="active">总览</button><button data-tab="skill">AI Skill</button><button data-tab="posts">内容识别</button><button data-tab="users">粉丝关系</button><button data-tab="activity">记录</button><button data-tab="settings">设置</button></nav>
           <main class="body">
             <section class="view active" data-view="overview"><div class="metrics"><div class="metric"><small>已识别帖子</small><strong id="post-count">0</strong></div><div class="metric"><small>已观察用户</small><strong id="user-count">0</strong></div><div class="metric"><small>本地互动记录</small><strong id="interaction-count">0</strong></div><div class="metric"><small>限制事件</small><strong id="restriction-count">0</strong></div></div><div class="section-title">当前页面</div><div class="note" id="page-info">正在读取当前页面……</div><div class="section-title">最近账号状态</div><div id="restriction-summary" class="note">尚未记录明确的平台限制提示。</div><div class="section-title">快速入口</div><div class="actions"><button class="btn primary" data-open-dashboard>打开完整数据面板</button><button class="btn" data-refresh>刷新识别</button></div></section>
+            <section class="view" data-view="skill">
+              <div class="note" style="background:linear-gradient(115deg,#29204c,#191927);line-height:1.7">
+                <b style="color:#dccaff">✦  Codex · 逐项确认</b><br>
+                在 Codex 输入 <b>$x-orbit 开始本轮</b><br>
+                关键词 × 蓝 V · 每 5 分钟 1 次 · 每轮最多 10 次<br>
+                <small>名单仅供核对。请在 Codex 确认每次点赞或关注。使用屏幕操作存在账号风险。</small>
+              </div>
+              <div class="row"><strong data-summary style="flex:1" role="status"></strong><button class="btn primary" data-rescan>重新筛选</button></div>
+              <div data-list style="overflow-wrap:anywhere"></div>
+            </section>
             <section class="view" data-view="posts"><div class="note">仅整理当前页面已加载并可见的帖子。关键词命中不代表对方一定愿意互关，请查看原文后自行判断。</div><div id="post-list"></div></section>
             <section class="view" data-view="users"><div class="note">粉丝/关注关系只根据实际观察到的列表和页面状态判断。部分加载的数据不会被误判为完整名单。</div><div id="user-list"></div></section>
             <section class="view" data-view="activity"><div class="section-title">最近互动记录</div><div id="activity-list"></div><div class="section-title">限制事件</div><div id="restriction-list"></div></section>
             <section class="view" data-view="settings"><div class="note">间隔默认用于休息提醒；开启“强制执行自定义间隔”后，会按你设置的分钟数拦截过早的本地点击。这不是平台安全阈值，也不能保证避免限制。扩展不会自动点赞、关注或回关。</div><div class="section-title">操作休息提醒（分钟）</div><div class="row"><label>点赞后提醒</label><input type="number" min="0" max="1440" data-reminder="like"></div><div class="row"><label>关注后提醒</label><input type="number" min="0" max="1440" data-reminder="follow"></div><div class="row"><label>回关后提醒</label><input type="number" min="0" max="1440" data-reminder="followBack"></div><div class="row"><label>启用休息提醒</label><input type="checkbox" data-setting="reminderEnabled"></div><div class="row"><label>强制执行自定义间隔（拦截过早点击）</label><input type="checkbox" data-setting="enforceIntervals"></div><div class="row"><label>帖子旁显示识别标签</label><input type="checkbox" data-setting="showPostTags"></div><div class="row"><label>桌面异常通知</label><input type="checkbox" data-setting="desktopNotifications"></div><div class="actions"><button class="btn primary" data-save-settings>保存设置</button><button class="btn" data-open-dashboard>完整设置</button></div></section>
-          </main><footer class="footer"><span>数据仅保存在本机</span><span>不接入 AI / 不调用 X API</span></footer>
+          </main><footer class="footer"><span>面板记录保存在本机</span><span>Skill 在 Codex 中运行</span></footer>
         </section>`;
     }
     bind() {
@@ -120,7 +131,7 @@
       this.activeTab = tab;
       this.shadow.querySelectorAll("[data-tab]").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
       this.shadow.querySelectorAll("[data-view]").forEach(el => el.classList.toggle("active", el.dataset.view === tab));
-      if (tab === "activity" || tab === "overview") this.load();
+      if (["posts","users","activity","overview"].includes(tab)) this.load();
       if (tab === "settings") this.fillSettings();
     }
     async load() {
