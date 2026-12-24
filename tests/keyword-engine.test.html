@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>X Orbit keyword tests</title><body><pre id="result">Running…</pre><script src="../modules/keyword-engine.js"></script><script>
+const tests=[
+  ["中文互关", "今天互关吗", true],
+  ["英文 F4F", "Follow for F4F friends", true],
+  ["不匹配普通文字", "今天阳光很好", false],
+  ["排除词优先", "互关 广告", false, ["广告"]]
+];
+const lines=tests.map(([name,text,expected,excluded=[]])=>{const got=XOrbitKeywords.classify(text,[],excluded).matched;return `${got===expected?"PASS":"FAIL"} ${name}: expected=${expected}, got=${got}`;});
+document.getElementById("result").textContent=lines.join("\n");
+</script></body></html>
